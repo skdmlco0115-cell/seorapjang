@@ -3501,7 +3501,7 @@ function render(){
   io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)document.querySelectorAll('[data-toc]').forEach(b=>b.classList.toggle('on',b.dataset.toc===e.target.id))}),{rootMargin:'-120px 0px -55% 0px'});
   document.querySelectorAll('section.sec[id]').forEach(s=>io.observe(s));
  }
- document.title=({intro:'시작',home:'홈',archive:'사건 보관함',case:'사건 확인',compare:'대응 비교',report:'공식 진정 준비',consult:'전문가 상담 준비'}[r.page])+' · 서랍장';
+ document.title=({intro:'시작',home:'홈',archive:'사건 보관함',case:'사건 확인',compare:'대응 비교',report:'공식 진정 준비',consult:'전문가 상담 준비'}[r.page])+' · anmok';
 }
 window.addEventListener('hashchange',render);
 document.addEventListener('submit',e=>{if(e.target.id==='cform'){e.preventDefault();const i=$('#cinput');const v=i.value;i.value='';ask(v)}});
