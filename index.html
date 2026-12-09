@@ -2428,6 +2428,14 @@ body[data-page=intro]{overflow:hidden}
 .lens:hover .lring em,.lens:focus-visible .lring em{opacity:1}
 .lens:focus-visible{outline:none}
 .dzoom{backdrop-filter:blur(14px)}
+/* v42 · 렌즈 안만 또렷, 빛 없음, 목록 제거 */
+.lens .lw{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:"Lexend",sans-serif;font-weight:500;font-size:30vh;letter-spacing:-.05em;line-height:1;color:#F2F3EF;text-shadow:none;pointer-events:none}
+.lens .lw.blur{filter:blur(9px);opacity:.22}
+.lens .lw.sharp{clip-path:circle(var(--lr) at var(--lx) var(--ly));opacity:1;filter:none}
+.lens .lring{border:1.5px solid rgba(134,217,176,.65);background:none;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none}
+.lens:hover .lring{transform:none;border-color:rgba(134,217,176,.95)}
+.dzoom{backdrop-filter:none;background-color:#0E1A16}
+.lens .lring em{background:rgba(10,13,12,.88);border:1px solid rgba(134,217,176,.4)}
 /* ============ 모달 / 토스트 ============ */
 .dim{position:fixed;inset:0;z-index:100;background:rgba(18,22,25,.6);display:grid;place-items:center;animation:fade .2s var(--ease)}
 .modal{width:560px;max-height:84vh;overflow:auto;background:#fff;border-radius:20px;box-shadow:var(--sh-xl);animation:pop .25s var(--ease)}
@@ -3421,12 +3429,12 @@ function vIntro(r){
  const slides=[
   `<section class="isl s1" aria-label="anmok 소개 1">
     <button type="button" class="lens" data-drawer="1" aria-label="anmok 알아보기">
-     <span class="lw plain" aria-hidden="true">anmok.</span>
+     <span class="lw blur" aria-hidden="true">anmok.</span><span class="lw sharp" aria-hidden="true">anmok.</span>
      <span class="lring" aria-hidden="true"><em>눌러서 보기 ${ic.arrowR(14)}</em></span>
     </button>
     <span class="g1lab">WAGE CASE · ANMOK</span>
     <p class="lsub">내 상황을 <b>명확하게.</b> 나의 다음을 <b>스스로.</b></p>
-    <nav class="lnav" aria-label="시작하기">${[['1','01','anmok은 어떤 곳인가요'],['2','02','어떻게 쓰나요'],['3','03','내 사건 열기']].map(x=>`<button type="button" data-drawer="${x[0]}"><span>${x[1]}</span>${x[2]}${ic.arrowR(14)}</button>`).join('')}</nav>
+    
     <p class="g1p">흩어진 대화와 기억을 한 장의 사건 파일로 모으고, 무엇이 확인됐고 무엇이 남았는지 먼저 보여줘요. 임금 문제를 혼자 정리하기 어려운 청년을 위한 곳이에요.</p>
     <h1 class="sr">anmok, 내 상황을 명확하게 정리하고 다음 행동을 준비하는 곳</h1>
    </section>`,
