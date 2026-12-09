@@ -2419,6 +2419,15 @@ body[data-page=intro]{overflow:hidden}
 .g1glass .dw.d3{background:linear-gradient(100deg,rgba(60,200,160,.14),rgba(80,170,210,.14))}
 .isl.s1.on .g1glass .dw:hover{filter:none;background-color:rgba(255,255,255,.08);border-color:rgba(190,255,225,.6)}
 .g1glass .dw .dgo{opacity:.75;transform:none;width:4.4vh;height:4.4vh}
+/* v41 · 기본 글씨 + 블러 렌즈(클릭) */
+.lens{display:block;padding:0;cursor:none;background:none;border:0;width:auto}
+.lens .lw.plain{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:"Lexend",sans-serif;font-weight:500;font-size:30vh;letter-spacing:-.05em;line-height:1;color:#F2F3EF;filter:none;opacity:1;text-shadow:none}
+.lens .lring{border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.04);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:none;display:grid;place-items:center;transition:transform .3s cubic-bezier(.22,1,.36,1),border-color .3s}
+.lens .lring em{font-style:normal;font-size:14px;font-weight:600;color:#fff;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:99px;background:rgba(10,13,12,.45);opacity:0;transition:opacity .25s}
+.lens:hover .lring,.lens:focus-visible .lring{border-color:rgba(255,255,255,.7);transform:scale(1.06)}
+.lens:hover .lring em,.lens:focus-visible .lring em{opacity:1}
+.lens:focus-visible{outline:none}
+.dzoom{backdrop-filter:blur(14px)}
 /* ============ 모달 / 토스트 ============ */
 .dim{position:fixed;inset:0;z-index:100;background:rgba(18,22,25,.6);display:grid;place-items:center;animation:fade .2s var(--ease)}
 .modal{width:560px;max-height:84vh;overflow:auto;background:#fff;border-radius:20px;box-shadow:var(--sh-xl);animation:pop .25s var(--ease)}
@@ -3411,10 +3420,13 @@ function vIntro(r){
  const nb=`<div class="nb" aria-hidden="true"><span class="nbpg"></span><span class="nbsheet"><i>임금 명세</i></span><span class="nbcov"><span class="nbst"></span><span class="nblab"><small>CASE NOTE · 2026</small><b>${d.title}</b><em>${d.name} 님의 사건 수첩</em></span><span class="nbmk">${LOGO_FLAT.split('__U__').join('inb')}</span></span><span class="nbband"></span><span class="nbrib"></span></div>`;
  const slides=[
   `<section class="isl s1" aria-label="anmok 소개 1">
-    <div class="g1txt am" aria-hidden="true"><span><i>a</i>nm<i>o</i>k</span></div>
-    <div class="g1glass">${[['1','01','anmok은 어떤 곳인가요'],['2','02','어떻게 쓰나요'],['3','03','내 사건 열기']].map((x,k)=>`<button type="button" class="dw d${k+1}" data-drawer="${x[0]}"><span class="dn">${x[1]}</span><span class="dl">${x[2]}</span><span class="dh"></span><span class="dgo">${ic.arrowR(16)}</span></button>`).join('')}</div>
-    <p class="g1hint">눌러서 넘어가거나, 아래로 스크롤해 보세요</p>
+    <button type="button" class="lens" data-drawer="1" aria-label="anmok 알아보기">
+     <span class="lw plain" aria-hidden="true">anmok.</span>
+     <span class="lring" aria-hidden="true"><em>눌러서 보기 ${ic.arrowR(14)}</em></span>
+    </button>
     <span class="g1lab">WAGE CASE · ANMOK</span>
+    <p class="lsub">내 상황을 <b>명확하게.</b> 나의 다음을 <b>스스로.</b></p>
+    <nav class="lnav" aria-label="시작하기">${[['1','01','anmok은 어떤 곳인가요'],['2','02','어떻게 쓰나요'],['3','03','내 사건 열기']].map(x=>`<button type="button" data-drawer="${x[0]}"><span>${x[1]}</span>${x[2]}${ic.arrowR(14)}</button>`).join('')}</nav>
     <p class="g1p">흩어진 대화와 기억을 한 장의 사건 파일로 모으고, 무엇이 확인됐고 무엇이 남았는지 먼저 보여줘요. 임금 문제를 혼자 정리하기 어려운 청년을 위한 곳이에요.</p>
     <h1 class="sr">anmok, 내 상황을 명확하게 정리하고 다음 행동을 준비하는 곳</h1>
    </section>`,
@@ -3555,7 +3567,7 @@ document.addEventListener('change',e=>{
 let dzBusy=false;
 function drawerOpen(t){
  if(dzBusy)return;const intro=$('#intro');if(!intro)return;
- const src=intro.querySelector(introI===0?`.isl.s1 .dw[data-drawer="${t}"]`:`.mrail button[data-drawer="${t}"]`);
+ const src=intro.querySelector(introI===0?(t===1?'.isl.s1 .lring':`.isl.s1 .lnav [data-drawer="${t}"]`):`.mrail button[data-drawer="${t}"]`);
  const act=()=>{if(t>=3)introDone();else introGo(t)};
  if(!src||matchMedia('(prefers-reduced-motion: reduce)').matches){act();return}
  dzBusy=true;const r=src.getBoundingClientRect(),cs=getComputedStyle(src);
