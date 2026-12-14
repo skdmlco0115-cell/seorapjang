@@ -2685,6 +2685,13 @@ textarea.ninp{height:auto;min-height:180px;padding:14px 16px 34px;line-height:1.
 .wc.sel .wpick,.desk .paper .wcmp .wc.sel .wpick{background:#0E8263;color:#fff!important}
 .wc.sel .wpick *,.desk .paper .wcmp .wc.sel .wpick *{color:#fff!important}
 .wc.sel .wpick:hover{background:#17A881}
+.pbadge{position:static!important;display:inline-flex;align-items:center;margin:0 0 14px;padding:5px 12px;border-radius:999px;background:#0E8263!important;color:#fff!important;font-size:12px;font-weight:700;white-space:nowrap;transform:none!important}
+.plan .pn{flex-wrap:wrap}
+.plan .pn h3{white-space:nowrap}
+.plan .pf{flex-wrap:wrap;gap:12px 14px}
+.plan .pf .pill{white-space:nowrap;flex:none}
+.plan .pc{display:inline-flex;align-items:baseline;gap:2px;white-space:nowrap;margin-left:auto}
+.plan .pc b{font-size:26px}
 /* ============ 모달 / 토스트 ============ */
 .dim{position:fixed;inset:0;z-index:100;background:rgba(18,22,25,.6);display:grid;place-items:center;animation:fade .2s var(--ease)}
 .modal{width:560px;max-height:84vh;overflow:auto;background:#fff;border-radius:20px;box-shadow:var(--sh-xl);animation:pop .25s var(--ease)}
@@ -2991,7 +2998,6 @@ ${methodsSec(r.p)}
 
  ${helpBand()}
 
- ${archMasonry(r.p)}
 
  <section class="sx statement rv">
   <h2>안 보이던 것을<br><span>보이게 합니다.</span></h2>
@@ -3327,7 +3333,7 @@ function origModal(p){
 
 
 /* ================= 목차 (레퍼런스: 큰 글자 인덱스) ================= */
-const TOC=['내 서랍','진행 중인 사건','사건의 흐름','대응 방법','돕는 방식','도움 받을 곳','보관된 사건'];
+const TOC=['내 사건','진행 중인 사건','사건의 흐름','대응 방법','돕는 방식','도움 받을 곳'];
 let tocCur=0;
 function setupToc(){
  const secs=[...document.querySelectorAll('.site > section')].slice(0,TOC.length);
